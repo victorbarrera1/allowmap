@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "allowmap"
+dynamic = ["version"]
+description = "Record the hosts your install and test commands really reach, and turn them into the network allowlist for Claude Code's sandbox, Codex cloud or a devcontainer firewall."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Victor Barrera" }]
+keywords = ["sandbox", "allowlist", "network", "egress", "proxy", "coding-agents", "claude-code", "codex", "devcontainer"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/victorbarrera1/allowmap"
+Issues = "https://github.com/victorbarrera1/allowmap/issues"
+Changelog = "https://github.com/victorbarrera1/allowmap/blob/main/CHANGELOG.md"
+
+[project.scripts]
+allowmap = "allowmap.cli:main"
+
+[tool.hatch.version]
+path = "src/allowmap/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/allowmap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_trace.py" = ["E501"]
