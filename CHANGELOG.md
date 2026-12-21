@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-21
+
 ### Added
 
 - `allowmap run`: runs a command behind a local recording proxy and stores every host in `.allowmap.json`, labelled by step. Chains to an existing proxy and respects its `NO_PROXY`.
