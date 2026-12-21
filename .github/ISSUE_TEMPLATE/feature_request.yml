@@ -1,0 +1,14 @@
+name: Feature request
+description: A new export format, a tool whose proxy setting allowmap should set, or a better report.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you need to allow, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like allowmap to do
