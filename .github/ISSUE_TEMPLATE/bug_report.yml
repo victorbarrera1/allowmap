@@ -1,0 +1,23 @@
+name: Bug report
+description: allowmap missed a host, named one wrong, broke a command, or wrote a bad allowlist.
+labels: [bug]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: What you ran (for example `allowmap run -- npm ci`) and what allowmap printed. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and OS
+      description: Output of `allowmap --version`, your OS, and whether strace is installed.
