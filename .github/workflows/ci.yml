@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ruff
+      - run: ruff check src tests scripts
+      - run: ruff format --check src tests scripts
+
+  tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install strace
+        if: runner.os == 'Linux'
+        run: sudo apt-get install -y strace
+      - run: pip install -e . pytest
+      - run: python -m pytest -q
+
+  record:
+    # allowmap records the hosts of a real install, then verifies the list is enough.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: sudo apt-get install -y strace
+      - run: pip install -e .
+      - run: allowmap run --label install -- pip download --no-cache-dir --no-deps -d /tmp/deps requests
+      - run: allowmap verify -- pip download --no-cache-dir --no-deps -d /tmp/deps2 requests
+      - run: allowmap export claude >> "$GITHUB_STEP_SUMMARY"
