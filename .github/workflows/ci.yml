@@ -1,9 +1,9 @@
 name: ci
 
+# Manual only: GitHub Actions minutes on this account are limited.
+# Run it from the Actions tab (Run workflow) when you want a check in the cloud.
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,12 +26,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python: ["3.10", "3.11", "3.12", "3.13"]
-        include:
-          - os: macos-latest
-            python: "3.13"
-          - os: windows-latest
-            python: "3.13"
+        python: ["3.10", "3.13"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
